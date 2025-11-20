@@ -265,7 +265,10 @@ async function submitForm(
             finalUrl = formAction;
         }
         var fd = new FormData(this);
-        fd.set("status", $("#status").is(":checked") ? 1 : 0);
+        const statusInput = $("#status");
+        if (statusInput.attr("type") === "checkbox") {
+            fd.set("status", statusInput.is(":checked") ? 1 : 0);
+        }
 
         $.ajax({
             url: finalUrl,

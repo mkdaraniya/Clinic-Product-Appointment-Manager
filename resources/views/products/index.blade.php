@@ -26,13 +26,12 @@
                 <table id="productsTable" class="table table-striped table-bordered" style="width:100%">
                     <thead>
                         <tr>
-                            <th data-field="id">ID</th>
                             <th data-field="name">Name</th>
                             <th data-field="category">Category</th>
                             <th data-field="subcategory">Subcategory</th>
                             <th data-field="price">Price</th>
                             <th data-field="quantity">Quantity</th>
-                            <th data-field="is_active">Status</th>
+                            <th data-field="status">Status</th>
                             <th data-field="actions">Actions</th>
                         </tr>
                     </thead>
@@ -77,9 +76,6 @@
                 let table = null;
 
                 let columns = [{
-                        data: 'id'
-                    },
-                    {
                         data: 'name'
                     },
                     {
@@ -156,7 +152,7 @@
                     $('#name').val(productData.name);
                     $('#price').val(productData.price);
                     $('#quantity').val(productData.quantity);
-                    $('#is_active').prop('checked', productData.is_active);
+                    $('#status').prop('checked', productData.status);
                     // set categories and subcategories
                     $('#category_id').val(productData.category_id);
                     setDropdown("#subcategory_id", `/api/v1/lookups/subcategories/${productData.category_id}`,

@@ -34,10 +34,24 @@ Route::prefix('v1')->name('api.')->group(function () {
             Route::delete('/{product}', 'destroy')->name('destroy');
         });
 
+        // Appointment Routes
+        Route::prefix('appointments')->name('appointments.')
+            ->controller(\App\Http\Controllers\Api\AppointmentController::class)
+            ->group(function () {
+
+                Route::get('/', 'index')->name('index');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{appointment}', 'show')->name('show');
+                Route::put('/{appointment}', 'update')->name('update');
+                Route::delete('/{appointment}', 'destroy')->name('destroy');
+            });
+
+
         // Lookups
         Route::prefix('lookups')->name('lookups.')->controller(LookupController::class)->group(function () {
             Route::get('categories', 'categories')->name('categories');
             Route::get('subcategories/{category}', 'subcategories')->name('subcategories');
+            Route::get('clinicians', 'clinicians')->name('clinicians');
         });
     });
 });

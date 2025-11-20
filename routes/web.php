@@ -18,19 +18,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/verify-email/{id}/{hash}', function ($id, $hash) {
-    $user = \App\Models\User::findOrFail($id);
-    if (! hash_equals(sha1($user->email), $hash)) {
-        abort(403);
-    }
-    if ($user->hasVerifiedEmail()) {
-        return redirect('/login?verified=1');
-    }
-    $user->markEmailAsVerified();
-    return redirect('/login?verified=1');
-})->middleware('signed')->name('verification.verify');
-
-
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
@@ -41,6 +28,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Product route
     Route::view('/products', 'products.index')->name('products.index');
+
+    // Appointment route
+    Route::view('/appointments', 'appointments.index')->name('appointments.index');
 });
 
 require __DIR__ . '/auth.php';

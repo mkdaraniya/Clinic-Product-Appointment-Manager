@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Models\Category;
 use App\Models\Subcategory;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class LookupController extends BaseController
@@ -33,5 +34,12 @@ class LookupController extends BaseController
             ->pluck('name', 'id');
 
         return $this->successResponse($sub);
+    }
+
+    public function clinicians()
+    {
+        $clinicians = User::where('role', 'clinician')->pluck('name', 'id');
+
+        return $this->successResponse($clinicians);
     }
 }

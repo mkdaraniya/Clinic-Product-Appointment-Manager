@@ -32,6 +32,14 @@
                         {{ __('Products') }}
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link {{ request()->routeIs('appointments.*') ? 'active' : '' }}"
+                        href="{{ route('appointments.index') }}"
+                    >
+                        {{ __('Appointments') }}
+                    </a>
+                </li>
             </ul>
 
             {{-- Right side dropdown --}}
