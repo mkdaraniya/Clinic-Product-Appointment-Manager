@@ -14,7 +14,8 @@
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
 </head>
 
@@ -35,11 +36,38 @@
 
         {{-- Content --}}
         <main>
-            {{ $slot ?? '' }}
             @yield('content')
         </main>
 
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script>
+        /**
+         * GLOBAL TOKEN FLOW (DO NOT REMOVE)
+         */
+
+        // Load CSRF cookie once on page load
+        window.tokenPromise = (async () => {
+            try {
+                await fetch("/sanctum/csrf-cookie", {
+                    method: "GET",
+                    credentials: "include"
+                });
+                return true;
+            } catch (e) {
+                console.error("CSRF cookie load failed:", e);
+                return false;
+            }
+        })();
+    </script>
+    <script src="/assets/js/custom.js"></script>
+    @stack('scripts')
+
 </body>
 
 </html>

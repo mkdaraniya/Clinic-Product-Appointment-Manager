@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\LookupController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,21 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::prefix('v1')->name('api.')->group(function () {
+    Route::middleware('auth:sanctum')->group(function () {
+        // Product Routes
+        Route::prefix('products')->name('products.')->controller(\App\Http\Controllers\Api\ProductController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{product}', 'show')->name('show');
+            Route::put('/{product}', 'update')->name('update');
+            Route::delete('/{product}', 'destroy')->name('destroy');
+        });
+
+        // Lookups
+        Route::prefix('lookups')->name('lookups.')->controller(LookupController::class)->group(function () {
+            Route::get('categories', 'categories')->name('categories');
+            Route::get('subcategories/{category}', 'subcategories')->name('subcategories');
+        });
+    });
 });

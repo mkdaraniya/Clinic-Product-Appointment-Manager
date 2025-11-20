@@ -24,6 +24,14 @@
                         {{ __('Dashboard') }}
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}"
+                        href="{{ route('products.index') }}"
+                    >
+                        {{ __('Products') }}
+                    </a>
+                </li>
             </ul>
 
             {{-- Right side dropdown --}}
