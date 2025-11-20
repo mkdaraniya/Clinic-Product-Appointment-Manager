@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\ActivityLogTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Appointment extends Model
 {
+    use ActivityLogTrait;
+
     protected $fillable = [
         'patient_name',
         'clinic_location',
