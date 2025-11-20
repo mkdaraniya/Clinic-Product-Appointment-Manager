@@ -18,11 +18,23 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/verify-email/{id}/{hash}', function ($id, $hash) {
+    $user = \App\Models\User::findOrFail($id);
+    if (! hash_equals(sha1($user->email), $hash)) {
+        abort(403);
+    }
+    if ($user->hasVerifiedEmail()) {
+        return redirect('/login?verified=1');
+    }
+    $user->markEmailAsVerified();
+    return redirect('/login?verified=1');
+})->middleware('signed')->name('verification.verify');
 
-Route::middleware('auth')->group(function () {
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -31,4 +43,4 @@ Route::middleware('auth')->group(function () {
     Route::view('/products', 'products.index')->name('products.index');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

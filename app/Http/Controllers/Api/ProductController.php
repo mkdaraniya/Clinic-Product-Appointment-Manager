@@ -104,8 +104,13 @@ class ProductController extends BaseController
     /**
      * Display the specified product.
      */
-    public function show(Product $product)
+    public function show($id)
     {
+        $product = Product::with(['category', 'subcategory'])->find($id);
+        if (!$product) {
+            return $this->errorResponse('Product not exist', 404);
+        }
+
         $this->authorize('view', $product);
         return $this->successResponse($product);
     }
@@ -113,8 +118,13 @@ class ProductController extends BaseController
     /**
      * Update the specified product in storage.
      */
-    public function update(ProductUpdateRequest $request, Product $product)
+    public function update(ProductUpdateRequest $request, $id)
     {
+        $product = Product::find($id);
+        if (!$product) {
+            return $this->errorResponse('Product not exist', 404);
+        }
+
         $this->authorize('update', $product);
         try {
             $product->update($request->validated());
@@ -127,8 +137,13 @@ class ProductController extends BaseController
     /**
      * Remove the specified product from storage.
      */
-    public function destroy(Request $request, Product $product)
+    public function destroy(Request $request, $id)
     {
+        $product = Product::find($id);
+        if (!$product) {
+            return $this->errorResponse('Product not exist', 404);
+        }
+
         $this->authorize('delete', $product);
         $product->delete();
         return $this->successResponse(null, 'Product deleted.');

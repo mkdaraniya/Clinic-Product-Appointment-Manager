@@ -1,7 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LookupController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,7 +16,15 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('v1')->name('api.')->group(function () {
-    Route::middleware('auth:sanctum')->group(function () {
+    // Auth routes
+    Route::post('auth/register', [AuthController::class, 'register']);
+    Route::post('auth/login', [AuthController::class, 'login']);
+    Route::post('auth/password/email', [AuthController::class, 'sendResetLink']);
+    Route::post('auth/password/reset', [AuthController::class, 'resetPassword']);
+
+    Route::middleware(['auth:sanctum', 'verified.api'])->group(function () {
+        Route::post('auth/logout', [AuthController::class, 'logout']);
+
         // Product Routes
         Route::prefix('products')->name('products.')->controller(\App\Http\Controllers\Api\ProductController::class)->group(function () {
             Route::get('/', 'index')->name('index');
