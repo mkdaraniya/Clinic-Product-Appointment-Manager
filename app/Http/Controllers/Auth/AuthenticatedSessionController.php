@@ -29,7 +29,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
         $user = Auth::user();
-        if (! $user->hasVerifiedEmail()) {
+        if (! $request->user()->hasVerifiedEmail()) {
             // Redirect to the verify notice page (or back with an error)
             return redirect()->route('verification.notice')
                 ->with('warning', 'Please verify your email before logging in.');
